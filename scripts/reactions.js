@@ -20,10 +20,13 @@ const PHYSICAL = ["bludgeoning", "piercing", "slashing", "bleed"];
 const ENERGY = ["acid", "cold", "electricity", "fire", "sonic", "force", "vitality", "void"];
 
 /** Reactions another part of the automation already prompts for */
-const HANDLED = new Set(["shield-block", "reactive-shield", "shield-warden", "quick-shield-block"]);
+const HANDLED = new Set(["shield-block", "reactive-shield", "shield-warden", "quick-shield-block", "thats-my-number"]);
+/** Class reactions this module runs itself (class-reactions.js) when Class Automation is there to supply the mechanics */
 const HANDLED_BY = {
-    "pf2e-nuroch-class-automation": ["deflecting-wave", "consume-power", "calcifying-sand", "volcanic-escape"],
-    "pf2e-spell-auto-apply": ["thats-my-number"],
+    "pf2e-nuroch-class-automation": [
+        "deflecting-wave", "consume-power", "calcifying-sand", "volcanic-escape",
+        "inevitable-return", "bone-burst", "blood-pool", "poison-drinker", "body-shield", "final-spite",
+    ],
 };
 
 const setting = (key) => {
@@ -353,7 +356,7 @@ export function eventsFromMessage(message) {
     } else if (isSpellCast(message)) {
         const spell = message.item;
         const traits = [...(spell?.system?.traits?.value ?? []), ...(spell?.system?.traits?.traditions ?? [])];
-        const targets = (message.flags?.["pf2e-spell-auto-apply"]?.targets ?? []).map((u) => fromUuidSafe(u)?.actor).filter(Boolean);
+        const targets = (message.flags?.["nurochs-general-automations"]?.targets ?? message.flags?.["pf2e-spell-auto-apply"]?.targets ?? []).map((u) => fromUuidSafe(u)?.actor).filter(Boolean);
         const userTargets = [...(game.user.targets ?? [])].map((tok) => tok.actor);
         out.push({ ...base, kind: "spell", traits, targets: targets.length ? targets : userTargets });
         if (traits.includes("manipulate")) out.push({ ...base, id: `${message.id}-mm`, kind: "manipulate-move", traits: ["manipulate"] });
@@ -682,7 +685,7 @@ function seed() {
 }
 
 /** Saves written onto a card (Target Helper's save section, or the Nuroch modules' Saves list) */
-const STORED_SCOPES = ["pf2e-spell-auto-apply", "pf2e-nuroch-class-automation"];
+const STORED_SCOPES = ["nurochs-general-automations", "pf2e-spell-auto-apply", "pf2e-nuroch-class-automation"];
 const seenStored = new Set();
 
 export function storedSaveEvents(message, changes) {

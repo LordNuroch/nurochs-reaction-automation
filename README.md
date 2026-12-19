@@ -17,7 +17,7 @@ The GM's client watches for what can trigger a reaction:
 - conditions being gained (dying, grabbed, frightened and so on)
 - initiative, and the start and end of turns
 
-For each creature on the scene, it reads the **Trigger** line of every reaction that creature has (feats, class features, ancestry features, actions) and checks it against the event: who did it, to whom, ally or enemy, range or reach (reach weapons count), the result, damage types and traits. Saves kept on a spell's card (Target Helper's save section, or Spell/Class Automation's Saves list) count too. About 80% of the system's 601 reactions are understood; the rest simply never prompt.
+For each creature on the scene, it reads the **Trigger** line of every reaction that creature has (feats, class features, ancestry features, actions) and checks it against the event: who did it, to whom, ally or enemy, range or reach (reach weapons count), the result, damage types and traits. Saves kept on a card (Target Helper's save section, or the Saves list from Nuroch's General Automations or Class Automation) count too. About 80% of the system's 601 reactions are understood; the rest simply never prompt.
 
 When something matches and the creature still has its reaction, its player gets one prompt listing every matching reaction. Using one posts the reaction's card, spends the reaction (the same pool as Shield Block), and applies the common effects automatically:
 
@@ -30,7 +30,36 @@ When something matches and the creature still has its reaction, its player gets 
 
 Anything else the reaction does is on its card, as usual. If two prompts are open at once (Shield Block plus another reaction), whichever you accept first uses the reaction and the other is refused.
 
-Not prompted here: Shield Block and its family (their own prompt below), the kineticist reactions the Class Automation module handles, and That's My Number (Spell Automation). NPC reactions are only prompted to the GM with **Prompt the GM for NPCs** on.
+Not prompted by this general system: Shield Block and its family (their own prompt below), and the reactions in the
+next section, which have their own handling. NPC reactions are only prompted to the GM with **Prompt the GM for NPCs** on.
+
+## That's My Number and class reactions (new in 1.4.0)
+
+These moved here from Spell Automation and Class Automation, so every reaction is in this module.
+
+- **That's My Number** (Lucky Number): when a d20 you roll for an attack, save or skill check shows your lucky number,
+  you're asked whether to reroll it with your reaction. The same number again is a critical failure. Then Lucky Number
+  ends and you get "Lucky Number Immunity" (delete it at your next daily preparations). It works for saves rolled onto
+  a card's Saves list too. Spell Automation still casts Lucky Number and rolls the number.
+- **Kineticist** (needs PF2e Nuroch's Class Automation): when you take damage, you're offered Deflecting Wave,
+  Consume Power, Calcifying Sand or Volcanic Escape, whichever applies. The damage is applied first and what the
+  reaction prevents is given back. Calcifying Sand and Volcanic Escape post their card against the attacker.
+- **Necromancer** (needs PF2e Nuroch's Class Automation):
+  - **Inevitable Return:** a Small or Medium enemy dies within 30 feet: you're asked, and a thrall of its size appears
+    in its space. Endless Return gives one more each round without using your reaction. Used from the sheet, you
+    place the thrall yourself.
+  - **Bone Burst:** an enemy next to your thrall moves away, makes a ranged attack or casts a manipulate spell: the
+    thrall bursts and the enemy saves (Reflex) against the piercing damage.
+  - **Blood Pool:** an enemy with blood dies within 30 feet: a pool appears next to it for 1 minute (Class
+    Automation lets an ally step in and absorb it).
+  - **Final Spite:** you or a living ally within 30 feet is dropped to 0 HP: the creature saves against the
+    persistent poison (once per 10 minutes).
+  - **Poison Drinker:** a critical success on a Fortitude save against poison heals you.
+  - **Body Shield:** when its card is posted, you click the adjacent thrall that's destroyed.
+
+All of them use the same reaction pool as everything else here. Settings: **That's My Number**, **Kineticist
+reactions**, **Necromancer reactions**. Their old settings in Spell Automation and Class Automation are gone, so these
+start on.
 
 ## Shield Block
 
@@ -66,6 +95,7 @@ On a self-hosted Foundry, unzip into `Data/modules/` so that you get `Data/modul
 
 - **Prompt for all reactions** (on): the general reaction prompts described above.
 - **Only prompt reactions in combat** (on): only watch for triggers while an encounter is running.
+- **That's My Number**, **Kineticist reactions**, **Necromancer reactions** (on): see above.
 
 
 | Setting | Default |

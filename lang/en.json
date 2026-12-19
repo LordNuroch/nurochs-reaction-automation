@@ -63,6 +63,18 @@
             "spiritActionPrompt": {
                 "name": "Shields of the Spirit: ask 1 or 2 actions",
                 "hint": "When a champion with Security casts Shields of the Spirit, ask whether it's the 1-action version or the 2-action version, and for 2 actions, which ally in the champion's aura gets the companion shield. Off: the sheet's Security toggle and the targeted ally decide, as before."
+            },
+            "thatsMyNumber": {
+                "name": "That's My Number (Lucky Number)",
+                "hint": "When a d20 you roll for an attack, save or skill check shows the number from your Lucky Number, you're asked whether to use your reaction to reroll it (the same number again is a critical failure). Then Lucky Number ends. Works for saves rolled onto a card's Saves list too. Spell Automation casts Lucky Number and rolls the number."
+            },
+            "kineticistReactions": {
+                "name": "Kineticist reactions",
+                "hint": "Needs PF2e Nuroch's Class Automation. When you take damage, offer Deflecting Wave, Consume Power, Calcifying Sand or Volcanic Escape when they apply. The damage is applied first and what the reaction prevents is given back."
+            },
+            "necromancerReactions": {
+                "name": "Necromancer reactions",
+                "hint": "Needs PF2e Nuroch's Class Automation. Offers Inevitable Return (and Endless Return's extra one), Bone Burst, Blood Pool, Final Spite and Poison Drinker when they're triggered, and carries out Body Shield and Inevitable Return when used from the sheet."
             }
         },
         "Dialog": {
@@ -171,6 +183,38 @@
             "Confirm": "Cast",
             "NoteOne": "<strong>Shields of the Spirit:</strong> cast with 1 action.",
             "NoteTwo": "<strong>Shields of the Spirit:</strong> cast with 2 actions (Security): {ally} gets the companion shield."
+        },
+        "Lucky": {
+            "Title": "That's My Number",
+            "Content": "Your d20 came up <strong>{number}</strong>, your lucky number. Use your reaction to reroll? If the reroll shows {number} again, it's a critical failure, and either way the spell ends.",
+            "Reroll": "Reroll",
+            "Keep": "Keep the roll",
+            "Action": "That's My Number",
+            "Again": "rolled {number} again: critical failure",
+            "Immunity": "Lucky Number Immunity",
+            "ImmunityText": "Temporarily immune to Lucky Number until your next daily preparations. Delete this effect when you prepare."
+        },
+        "ClassReactions": {
+            "Title": "Reaction",
+            "Content": "{name} just took {damage} damage. Use a reaction?",
+            "Wave": "Deflecting Wave (resist {value} {type})",
+            "Consume": "Consume Power (resist {value} {type})",
+            "Sand": "Calcifying Sand (resist {value} physical, attacker saves)",
+            "Escape": "Volcanic Escape (lava hits the attacker, you Leap)",
+            "Refund": "<strong>{feat}:</strong> {name} prevents {amount} damage (given back).",
+            "InevitableReturn": "Inevitable Return",
+            "InevitableAsk": "<strong>{target}</strong> died within 30 feet. Use your reaction (Inevitable Return) to create a thrall in its space?",
+            "BloodPool": "Blood Pool",
+            "PoolCreate": "<strong>{target}</strong> died within 30 feet. Use your reaction (Blood Pool) to pool its blood next to it?",
+            "BoneBurst": "Bone Burst",
+            "BoneBurstAsk": "<strong>{target}</strong> acted next to one of your thralls. Use your reaction (Bone Burst) to destroy the thrall in an explosion of bone?",
+            "BoneBurstFlavor": "Bone Burst (Reflex {result})",
+            "FinalSpite": "Final Spite",
+            "FinalSpiteAsk": "<strong>{target}</strong> just dropped {ally} to 0 HP. Use Final Spite (free action) on it?",
+            "FinalSpiteFlavor": "Final Spite (Fortitude {result})",
+            "PoisonDrinker": "Poison Drinker",
+            "PoisonAsk": "You critically succeeded against a poison. Use your reaction (Poison Drinker) to regain {amount} Hit Points?",
+            "PoisonHealed": "Poison Drinker: <strong>{caster}</strong> regains {healed} HP."
         }
     }
 }

@@ -1,8 +1,8 @@
 {
     "id": "pf2e-shield-block-prompt",
     "title": "PF2e Nuroch's Reaction Prompter",
-    "description": "Prompts players for every reaction their creature actually has when its trigger happens (Reactive Strike, Nimble Dodge, Shield Block and hundreds more), applies the common effects, and tracks one reaction per round.",
-    "version": "1.3.6",
+    "description": "Prompts players for every reaction their creature actually has when its trigger happens (Reactive Strike, Nimble Dodge, Shield Block and hundreds more), applies the common effects, and tracks one reaction per round. Also runs That's My Number (Lucky Number) and, with PF2e Nuroch's Class Automation, the Kineticist and Necromancer reactions.",
+    "version": "1.4.0",
     "authors": [
         {
             "name": "Custom module"
@@ -27,12 +27,19 @@
                 "id": "lib-wrapper",
                 "type": "module",
                 "reason": "Safely wraps the PF2e damage application so it plays nicely with other modules."
+            },
+            {
+                "id": "pf2e-nuroch-class-automation",
+                "type": "module",
+                "reason": "Needed for the Kineticist and Necromancer reactions: it supplies the thralls, auras and areas they use."
             }
         ]
     },
     "esmodules": [
         "scripts/main.js",
-        "scripts/reactions.js"
+        "scripts/reactions.js",
+        "scripts/lucky.js",
+        "scripts/class-reactions.js"
     ],
     "styles": [
         "styles/module.css"
