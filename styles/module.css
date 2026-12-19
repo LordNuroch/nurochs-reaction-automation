@@ -1,0 +1,33 @@
+.sbp-dialog .sbp-prompt p {
+    margin: 0 0 0.45em;
+    line-height: 1.35;
+}
+
+.sbp-dialog .sbp-prompt p:last-child {
+    margin-bottom: 0;
+}
+
+.sbp-dialog .sbp-muted,
+.sbp-chat .sbp-muted {
+    opacity: 0.7;
+    font-size: 0.9em;
+}
+
+.sbp-dialog .sbp-warn,
+.sbp-chat .sbp-warn {
+    color: #c0392b;
+    font-weight: bold;
+}
+
+.sbp-chat p {
+    margin: 0 0 0.3em;
+}
+
+.sbp-chat p:last-child {
+    margin-bottom: 0;
+}
+
+/* General reaction prompt */
+.sbp-react .sbp-react-row { display: flex; gap: 0.5em; align-items: flex-start; margin: 0.35em 0; padding: 0.35em; border: 1px solid var(--color-border-light-tertiary, #8884); border-radius: 4px; }
+.sbp-react .sbp-react-row small { opacity: 0.8; }
+.sbp-react-note { margin-top: 0.3em; font-size: 0.9em; font-style: italic; }

@@ -1,0 +1,47 @@
+{
+    "id": "pf2e-shield-block-prompt",
+    "title": "PF2e Nuroch's Reaction Prompter",
+    "description": "Prompts players for every reaction their creature actually has when its trigger happens (Reactive Strike, Nimble Dodge, Shield Block and hundreds more), applies the common effects, and tracks one reaction per round.",
+    "version": "1.3.6",
+    "authors": [
+        {
+            "name": "Custom module"
+        }
+    ],
+    "compatibility": {
+        "minimum": "13.341",
+        "verified": "14.371"
+    },
+    "relationships": {
+        "systems": [
+            {
+                "id": "pf2e",
+                "type": "system",
+                "compatibility": {
+                    "minimum": "7.0.0"
+                }
+            }
+        ],
+        "recommends": [
+            {
+                "id": "lib-wrapper",
+                "type": "module",
+                "reason": "Safely wraps the PF2e damage application so it plays nicely with other modules."
+            }
+        ]
+    },
+    "esmodules": [
+        "scripts/main.js",
+        "scripts/reactions.js"
+    ],
+    "styles": [
+        "styles/module.css"
+    ],
+    "languages": [
+        {
+            "lang": "en",
+            "name": "English",
+            "path": "lang/en.json"
+        }
+    ]
+}

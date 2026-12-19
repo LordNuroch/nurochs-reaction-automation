@@ -1,0 +1,176 @@
+{
+    "pf2e-shield-block-prompt": {
+        "Settings": {
+            "enabled": {
+                "name": "Enable Shield Block prompts",
+                "hint": "Master switch for the whole module."
+            },
+            "promptTimeout": {
+                "name": "Prompt timeout (seconds)",
+                "hint": "How long a player has to answer before the prompt closes and counts as \"don't block\". Damage is applied right away; if the player blocks, it is undone and re-applied with the block."
+            },
+            "gmFallback": {
+                "name": "Ask the GM when the player is offline",
+                "hint": "If no player who owns a character is logged in (or only the GM owns it), show the prompt to the GM instead of skipping it."
+            },
+            "npcPrompts": {
+                "name": "Prompt the GM for NPCs",
+                "hint": "Also prompt the GM for NPC reactions: Shield Block when an NPC with a raised shield takes damage, and any other reaction an NPC has."
+            },
+            "reactiveShield": {
+                "name": "Reactive Shield prompts",
+                "hint": "When a character with Reactive Shield is hit by a melee Strike with their shield lowered.",
+                "off": "Off",
+                "useful": "Only when raising the shield would change the result",
+                "always": "On every melee hit"
+            },
+            "shieldWarden": {
+                "name": "Shield Warden prompts",
+                "hint": "Prompt adjacent allies with Shield Warden (and a raised shield) to block for the creature being hit."
+            },
+            "trackReactions": {
+                "name": "Track reactions in combat",
+                "hint": "Only one reaction per round (plus Quick Shield Block / Reaction Time extras). Reactions refresh at the start of the creature's turn."
+            },
+            "reactionEffect": {
+                "name": "Show a \"Reaction Used\" effect",
+                "hint": "Adds a visible effect to the actor when a reaction is spent. Deleting the effect gives the reaction back."
+            },
+            "anyDamageType": {
+                "name": "House rule: block any damage type",
+                "hint": "Allow Shield Block against non-physical damage and non-attacks."
+            },
+            "showNumbers": {
+                "name": "Show damage in prompts",
+                "hint": "Show the incoming damage and the predicted result in the prompt. Numbers are always hidden for blind or private GM rolls."
+            },
+            "greaterSecurity": {
+                "name": "Greater Security prompts",
+                "hint": "A champion with Greater Security and a raised shield is asked to Shield Block for the ally holding their companion shield (from Security), at any distance."
+            },
+            "spiritAutomation": {
+                "name": "Automate Shields of the Spirit",
+                "hint": "When a champion casts Shields of the Spirit, add the spell's effect to them (which raises their shield), give the Security companion shield to the chosen ally when it's cast with 2 actions, and deal the spirit damage to enemies who attack a protected ally. Greater Security's AC bonus follows the champion's raised shield."
+            },
+            "allReactions": {
+                "name": "Prompt for all reactions",
+                "hint": "Prompt players for every reaction their creature has (Reactive Strike, Nimble Dodge, Opportune Riposte, Ferocity and so on) when its trigger happens. Shield Block keeps its own prompt."
+            },
+            "reactionsCombatOnly": {
+                "name": "Only prompt reactions in combat",
+                "hint": "Only watch for reaction triggers while an encounter is running."
+            },
+            "spiritActionPrompt": {
+                "name": "Shields of the Spirit: ask 1 or 2 actions",
+                "hint": "When a champion with Security casts Shields of the Spirit, ask whether it's the 1-action version or the 2-action version, and for 2 actions, which ally in the champion's aura gets the companion shield. Off: the sheet's Security toggle and the targeted ally decide, as before."
+            }
+        },
+        "Dialog": {
+            "TitleBlock": "Shield Block?",
+            "TitleWarden": "Shield Warden?",
+            "TitleReactive": "Reactive Shield?",
+            "AttackedBy": "<strong>{attacker}</strong> hits <strong>{target}</strong>{item}.",
+            "AttackedByNoAttacker": "<strong>{target}</strong> is about to take damage{item}.",
+            "WithItem": " with <em>{item}</em>",
+            "Incoming": "Incoming damage: <strong>{total}</strong> {types} <span class=\"sbp-muted\">(before resistances)</span>",
+            "ShieldLine": "<strong>{shield}</strong>: Hardness {hardness}, HP {hp}/{max}, BT {bt}",
+            "SpellShieldLine": "<strong>{shield}</strong> (spell): Hardness {hardness}",
+            "PredictSelf": "If you block: you take <strong>{taken}</strong>, the shield takes <strong>{shieldDamage}</strong> → {newHp} HP{status}.",
+            "PredictWarden": "If you block: {target} takes <strong>{taken}</strong>, your shield takes <strong>{shieldDamage}</strong> → {newHp} HP{status}.",
+            "PredictSpell": "If you block: you take <strong>{taken}</strong> and the spell ends.",
+            "Broken": " <span class=\"sbp-warn\">(Broken)</span>",
+            "Destroyed": " <span class=\"sbp-warn\">(Destroyed!)</span>",
+            "WardenLine": "<strong>Shield Warden</strong>: block for your adjacent ally <strong>{target}</strong>.",
+            "ReactiveLine": "Raise <strong>{shield}</strong> now for +{bonus} AC against this Strike.",
+            "ReactiveResult": "Attack {total} vs AC {ac} → {newAc}: <strong>{before}</strong> becomes <strong>{after}</strong>.",
+            "ReactiveUnknown": "The attack's total isn't visible to you; ask the GM whether +{bonus} AC changes the result.",
+            "UsesPool": "Uses: <strong>{pool}</strong>",
+            "Countdown": "Closes in <span class=\"sbp-countdown\">{seconds}</span>s (counts as no).",
+            "Block": "Shield Block",
+            "Reactive": "Reactive Shield",
+            "Decline": "Don't block",
+            "DeclineReactive": "Don't raise",
+            "TitleSecurity": "Greater Security?",
+            "SecurityLine": "<strong>Greater Security</strong>: block for <strong>{target}</strong>, who holds your companion shield."
+        },
+        "Pool": {
+            "general": "your reaction",
+            "quick-shield-block": "Quick Shield Block reaction",
+            "reaction-time": "Reaction Time reaction"
+        },
+        "Effect": {
+            "general": "Reaction Used",
+            "quick-shield-block": "Quick Shield Block Used",
+            "reaction-time": "Reaction Time Used",
+            "Description": "<p>Spent on {what}. It comes back at the start of this creature's turn. Delete this effect to give the reaction back.</p>"
+        },
+        "Chat": {
+            "Block": "<strong>{actor}</strong> Shield Blocks with <strong>{shield}</strong> (Hardness {hardness}).",
+            "Warden": "<strong>{actor}</strong> uses <strong>Shield Warden</strong> to block for <strong>{target}</strong> with <strong>{shield}</strong> (Hardness {hardness}).",
+            "Reactive": "<strong>{actor}</strong> uses <strong>Reactive Shield</strong> and raises <strong>{shield}</strong> (+{bonus} AC).",
+            "ReactiveResult": "The Strike becomes a <strong>{after}</strong> ({total} vs AC {newAc}).",
+            "ReactiveResultHidden": "Reactive Shield: {target}'s AC is now {newAc}; attack total {total} → <strong>{after}</strong>.",
+            "Pool": "Reaction spent: {pool}.",
+            "Reminders": "Also available: {list}.",
+            "WardenApplied": "{shield} stops up to {hardness} damage; the shield takes <strong>{shieldDamage}</strong> ({oldHp} → {newHp} HP){status}.",
+            "SpellEnded": "The <strong>{spell}</strong> spell ends after the block.",
+            "ShieldImmunity": " {actor} can't cast it again for 10 minutes.",
+            "SpellReminder": "Check <strong>{spell}</strong>'s rules for what happens after a Shield Block.",
+            "GlassShield": " The glass shatters: if the creature that broke it is within 5 feet, it takes the shards' piercing damage (basic Reflex save).",
+            "Retro": "<strong>{blocker}</strong> chose to Shield Block after the damage was applied: the damage to <strong>{actor}</strong> was undone and re-applied with the block.",
+            "RetroFailed": "Shield Block was chosen for <strong>{actor}</strong> after the damage was applied, but it couldn't be undone automatically. Use the undo button on the damage message and re-apply with Shield Block.",
+            "SalvationReminder": "Shield Salvation: if the shield was destroyed by this block, it can stay at 1 HP (once per day).",
+            "Security": "<strong>{actor}</strong> uses <strong>Greater Security</strong> to block for <strong>{target}</strong> with <strong>{shield}</strong> (Hardness {hardness}).",
+            "SecurityGiven": "<strong>{ally}</strong> gains <strong>{actor}</strong>'s companion shield (Security) for 1 minute.",
+            "SecurityNoTarget": "{actor} cast Shields of the Spirit with Security, but no ally was targeted, so no companion shield was given. Drag the Security effect onto the ally by hand.",
+            "SpiritDamage": "<strong>Shields of the Spirit</strong>: {attacker} takes spirit damage for attacking {ally}. <em>(Applied automatically.)</em>"
+        },
+        "Notify": {
+            "Waiting": "Waiting for {user} to decide on {what} for {actor}...",
+            "Reset": "Reactions reset for {actor}.",
+            "Marked": "Reaction marked as used for {actor}.",
+            "NoTokens": "Select one or more tokens first.",
+            "NeedGM": "A GM needs to be logged in to update {name}."
+        },
+        "React": {
+            "Title": "Reaction: {name}",
+            "Question": "{name} can react. Use a reaction?",
+            "Trigger": "Trigger",
+            "Use": "Use reaction",
+            "Skip": "Don't react",
+            "AlreadyUsed": "{name} has already used their reaction this round.",
+            "StrikeTitle": "Strike",
+            "StrikeWhich": "Strike {target} with which attack?",
+            "Changed": "result changed from {from} to {to}",
+            "Refund": "{name}: {target} regains {amount} HP of the damage (resistance).",
+            "StayUp": "{name}: {actor} stays at 1 HP instead of falling unconscious (wounded increases).",
+            "Event": {
+                "attack": "{actor} attacked {target}: {result}.",
+                "damage": "{target} took {amount} damage from {actor}.",
+                "save": "{actor} rolled a {save} save: {result}.",
+                "check": "{actor} rolled a check: {result}.",
+                "spell": "{actor} is casting {spell}.",
+                "manipulate": "{actor} is using a manipulate or move action, or a ranged attack.",
+                "move": "{actor} moved.",
+                "dying": "{actor} was reduced to 0 HP / is dying.",
+                "kill": "{actor} reduced {target} to 0 HP.",
+                "condition": "{actor} gained {condition}.",
+                "initiative": "{actor} rolled initiative.",
+                "turnStart": "{actor}'s turn started.",
+                "turnEnd": "{actor}'s turn is ending."
+            }
+        },
+        "Spirit": {
+            "Title": "Shields of the Spirit: {name}",
+            "One": "1 action",
+            "OneHint": "Raise your shield; spirit shields protect allies in your champion's aura until the start of your next turn.",
+            "Two": "2 actions (Security)",
+            "TwoHint": "As 1 action, and one ally in your aura also gets a companion shield for 1 minute, even outside your aura and even if your shield isn't raised. Any previous companion shield ends.",
+            "NoAllies": "No ally is in your champion's aura, so there's no one to give a companion shield.",
+            "Ally": "Companion shield for",
+            "Confirm": "Cast",
+            "NoteOne": "<strong>Shields of the Spirit:</strong> cast with 1 action.",
+            "NoteTwo": "<strong>Shields of the Spirit:</strong> cast with 2 actions (Security): {ally} gets the companion shield."
+        }
+    }
+}
