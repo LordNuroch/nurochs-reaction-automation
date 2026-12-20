@@ -1509,7 +1509,7 @@ function registerSettings() {
     reg("trackReactions", { type: Boolean, default: true });
     reg("reactionEffect", { type: Boolean, default: true });
     reg("gmFallback", { type: Boolean, default: true });
-    reg("npcPrompts", { type: Boolean, default: false });
+    reg("npcPrompts", { type: Boolean, default: true });
     reg("showNumbers", { type: Boolean, default: true });
     reg("anyDamageType", { type: Boolean, default: false });
     reg("greaterSecurity", { type: Boolean, default: true });

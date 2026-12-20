@@ -31,7 +31,7 @@ When something matches and the creature still has its reaction, its player gets 
 Anything else the reaction does is on its card, as usual. If two prompts are open at once (Shield Block plus another reaction), whichever you accept first uses the reaction and the other is refused.
 
 Not prompted by this general system: Shield Block and its family (their own prompt below), and the reactions in the
-next section, which have their own handling. NPC reactions are only prompted to the GM with **Prompt the GM for NPCs** on.
+next section, which have their own handling. NPC reactions are prompted to the GM too (**Prompt the GM for NPCs**, on by default).
 
 ## That's My Number and class reactions (new in 1.4.0)
 
@@ -110,7 +110,7 @@ On a self-hosted Foundry, unzip into `Data/modules/` so that you get `Data/modul
 | Track reactions in combat | on |
 | Show "Reaction Used" effect | on |
 | Ask the GM when the player is offline | on |
-| Prompt the GM for NPCs | off |
+| Prompt the GM for NPCs | on |
 | Show damage in prompts | on |
 | House rule: block any damage type | off |
 
