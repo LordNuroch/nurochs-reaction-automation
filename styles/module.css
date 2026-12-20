@@ -7,17 +7,18 @@
     margin-bottom: 0;
 }
 
-.sbp-dialog .sbp-muted,
+/* Reaction Prompter. Follows the shared look of Nuroch's modules (UI-GUIDELINES.md); works without General too. */
+.sbp-dialog .sbp-muted {
+    opacity: 0.85;
+    font-size: 0.9em;
+}
 .sbp-chat .sbp-muted {
-    opacity: 0.7;
+    color: var(--nga-muted, #5e5546);
     font-size: 0.9em;
 }
 
-.sbp-dialog .sbp-warn,
-.sbp-chat .sbp-warn {
-    color: #c0392b;
-    font-weight: bold;
-}
+.sbp-dialog .sbp-warn { color: #ff8a7a; font-weight: bold; }
+.sbp-chat .sbp-warn { color: var(--nga-bad, #8f1f1f); font-weight: bold; }
 
 .sbp-chat p {
     margin: 0 0 0.3em;
@@ -29,5 +30,5 @@
 
 /* General reaction prompt */
 .sbp-react .sbp-react-row { display: flex; gap: 0.5em; align-items: flex-start; margin: 0.35em 0; padding: 0.35em; border: 1px solid var(--color-border-light-tertiary, #8884); border-radius: 4px; }
-.sbp-react .sbp-react-row small { opacity: 0.8; }
-.sbp-react-note { margin-top: 0.3em; font-size: 0.9em; font-style: italic; }
+.sbp-react .sbp-react-row small { opacity: 0.85; font-size: 0.9em; }
+.sbp-react-note { margin-top: 0.4em; font-size: 0.9em; font-style: italic; opacity: 0.85; }
