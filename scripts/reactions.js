@@ -25,7 +25,13 @@ const HANDLED = new Set(["shield-block", "reactive-shield", "shield-warden", "qu
 const HANDLED_BY = {
     "pf2e-nuroch-class-automation": [
         "deflecting-wave", "consume-power", "calcifying-sand", "volcanic-escape",
-        "inevitable-return", "bone-burst", "blood-pool", "poison-drinker", "body-shield", "final-spite",
+        "inevitable-return", "bone-burst", "blood-pool", "poison-drinker", "body-shield", "final-spite", "desperate-revival",
+        "defensive-swap", "standard-bearers-sacrifice",
+        "reactive-shield", "guardians-deflection-fighter", "think-twice", "cut-from-the-air", "dueling-riposte", "twin-riposte",
+        "knights-retaliation", "shield-wall", "mirror-shield", "reflecting-riposte", "rock-the-boat",
+        // Bard (bard-reactions.js)
+        "double-take", "emotional-push", "inspiring-resilience", "educate-allies", "pirouette", "accompany",
+        "just-a-flesh-wound", "reverberate", "resounding-finale", "all-in-my-head", "pack-performance", "ringmasters-introduction",
     ],
 };
 
@@ -87,6 +93,13 @@ function handledSlugs() {
     return slugs;
 }
 
+/** Requirements the trigger text can't carry (checked before a reaction is offered) */
+const effectNamed = (actor, re) => (actor?.itemTypes?.effect ?? []).some((e) => re.test(e.slug ?? e.system?.slug ?? "") || re.test(e.name ?? ""));
+const REQUIRES = {
+    // Reflexive Courage: you're affected by Courageous Anthem
+    "reflexive-courage": (actor) => effectNamed(actor, /courageous-anthem|courageous anthem/i),
+};
+
 /** The reactions an actor has, each with what triggers it and what it does */
 export function reactionsOf(actor) {
     const handled = handledSlugs();
@@ -96,6 +109,7 @@ export function reactionsOf(actor) {
         if (item.system?.actionType?.value !== "reaction") continue;
         const slug = item.slug ?? sluggify(item.name);
         if (handled.has(slug)) continue;
+        if (REQUIRES[slug] && !REQUIRES[slug](actor)) continue;
         const desc = item.system?.description?.value ?? "";
         const key = `${item.uuid}|${desc.length}`;
         let parsed = parsedCache.get(key);
@@ -385,9 +399,16 @@ function responderFor(actor) {
     return setting("npcPrompts") ? gm : null;
 }
 
-function reactionAvailable(actor) {
+function reactionAvailable(actor, slug = null) {
     const a = api();
+    if (slug && a?.reactionPool) return !!a.reactionPool(actor, slug);
     return a?.isReactionAvailable ? !!a.isReactionAvailable(actor, "general") : true;
+}
+
+/** The pool this reaction is paid from (Tactical Reflexes for Reactive Strike…) */
+function poolFor(actor, item) {
+    const a = api();
+    return a?.reactionPool?.(actor, item?.slug ?? item?.system?.slug ?? "") ?? "general";
 }
 
 function describe(ev) {
@@ -424,6 +445,33 @@ function describe(ev) {
 /** GM: find every creature on the scene that has a reaction for this event, and ask them */
 const lastDying = new Map();
 
+/**
+ * Protective Screen (Class Automation's commander): the screened creature's spells and ranged attacks trigger no
+ * reactions while it stays next to the squadmate screening it. Moving away ends the screen.
+ */
+async function screened(ev) {
+    if (setting("protectiveScreen") === false || !ev.actor) return false;
+    const spellish = ev.kind === "spell" || (ev.kind === "attack" && (ev.ranged || ev.spell)) || (ev.kind === "manipulate-move" && /-mm$/.test(ev.id));
+    if (!spellish) return false;
+    const effect = (ev.actor.itemTypes?.effect ?? []).find((e) => e.flags?.["pf2e-nuroch-class-automation"]?.screen);
+    if (!effect) return false;
+    const by = fromUuidSafe(effect.flags["pf2e-nuroch-class-automation"].screen.by);
+    const mine = ev.token ?? tokenOf(ev.actor);
+    if (!by || !mine || feetBetween(by, mine) > 5) {
+        await effect.delete().catch(() => {});
+        return false;
+    }
+    return true;
+}
+
+/** Helt's Spelldance (Class Automation's bard): creatures the bard beat don't react to the bard's movement this turn */
+function spelldanced(ev, reactorToken) {
+    if (!["move", "manipulate-move"].includes(ev.kind) || !ev.actor) return false;
+    if (ev.kind === "manipulate-move" && /-mm$/.test(ev.id ?? "")) return false;
+    const effect = (ev.actor.itemTypes?.effect ?? []).find((e) => e.flags?.["pf2e-nuroch-class-automation"]?.spelldance);
+    return !!effect && (effect.flags["pf2e-nuroch-class-automation"].spelldance.beaten ?? []).includes(reactorToken.uuid);
+}
+
 export async function handleEvent(ev) {
     if (!setting("enabled") || !setting("allReactions") || !isActiveGM()) return;
     if (ev.kind === "dying" && ev.actor) {
@@ -433,15 +481,16 @@ export async function handleEvent(ev) {
         if (Date.now() - last < 5000) return;
     }
     if (setting("reactionsCombatOnly") && !game.combat?.started) return;
+    if (await screened(ev)) return;
     const scene = ev.token?.parent ?? ev.targetToken?.parent ?? canvas?.scene;
     for (const tok of scene?.tokens ?? []) {
         const reactor = tok.actor;
         if (!reactor || reactor.isDead || reactor.hasCondition?.("unconscious")) continue;
         const key = `${ev.id}|${ev.kind}|${reactor.uuid}`;
         if (prompted.has(key)) continue;
-        const options = reactionsOf(reactor).filter((r) => r.matchers.some((m) => matches(m, ev, reactor, tok)));
+        if (spelldanced(ev, tok)) continue;
+        const options = reactionsOf(reactor).filter((r) => r.matchers.some((m) => matches(m, ev, reactor, tok)) && reactionAvailable(reactor, r.item?.slug ?? r.item?.system?.slug));
         if (!options.length) continue;
-        if (!reactionAvailable(reactor)) continue;
         const user = responderFor(reactor);
         if (!user) continue;
         prompted.add(key);
@@ -467,7 +516,7 @@ async function ask(user, reactor, reactorToken, ev, options) {
     const chosen = answer?.uuid ? options.find((o) => o.item.uuid === answer.uuid) : null;
     if (!chosen) return;
     try {
-        await api()?.markReactionUsed?.(reactor, "general", chosen.item.name);
+        await api()?.markReactionUsed?.(reactor, poolFor(reactor, chosen.item) ?? "general", chosen.item.name);
     } catch (err) {
         warn("Could not mark the reaction", err);
     }
@@ -481,7 +530,6 @@ async function ask(user, reactor, reactorToken, ev, options) {
 export async function promptReaction(data) {
     const reactor = await fromUuid(data.reactor);
     if (!reactor) return null;
-    if (!reactionAvailable(reactor)) return null;
     const DialogV2 = foundry.applications?.api?.DialogV2;
     if (!DialogV2) return null;
     const rows = data.options
@@ -509,7 +557,8 @@ export async function promptReaction(data) {
     const option = data.options.find((o) => o.uuid === result);
     if (!option) return null;
     // Another prompt (Shield Block, say) may have used the reaction while this one was open
-    if (!reactionAvailable(reactor)) {
+    const chosenItem = await fromUuid(option.uuid).catch(() => null);
+    if (!reactionAvailable(reactor, chosenItem?.slug ?? chosenItem?.system?.slug ?? null)) {
         ui.notifications?.warn(t("React.AlreadyUsed", { name: reactor.name }));
         return null;
     }
@@ -563,14 +612,16 @@ function degreeFor(total, dc, die) {
 }
 
 /** Change a check's result after the fact (a bonus to AC or to the save) */
-async function adjustCheck(message, { dcDelta = 0, totalDelta = 0, why }) {
+async function adjustCheck(message, { dcDelta = 0, totalDelta = 0, setOutcome = null, why }) {
     const ctx = ctxOf(message);
     const roll = message.rolls?.[0];
     const dc = ctx?.dc?.value;
-    if (!roll || typeof dc !== "number") return false;
+    if (!roll || (typeof dc !== "number" && !setOutcome)) return false;
     const die = (roll.dice ?? []).find((d) => d.faces === 20)?.total ?? null;
     const before = DEGREES.indexOf(ctx.outcome);
-    const after = degreeFor(roll.total + totalDelta, dc + dcDelta, die);
+    // An outcome set outright (Just a Flesh Wound: a critical hit becomes a hit)
+    const after = setOutcome ? DEGREES.indexOf(setOutcome) : degreeFor(roll.total + totalDelta, dc + dcDelta, die);
+    if (after < 0) return false;
     if (after === before) return false;
     const rolls = message.rolls.map((r, i) => {
         const json = r.toJSON();
@@ -617,6 +668,11 @@ async function applyEffect(chosen, ev, reactor, reactorToken) {
         const prevented = Math.min(value, pool.reduce((a, i) => Math.max(a, i.total), 0), ev.amount);
         if (prevented > 0) await gmDo({ action: "heal", token: (ev.token ?? reactorToken)?.uuid, amount: prevented, why: name });
     }
+    if (effect.tempHP && ev.target === reactor) {
+        const value = resistanceValue(effect.tempHP, reactor);
+        if (value > 0) await gmDo({ action: "tempHP", actor: reactor.uuid, value, why: name });
+    }
+    if (effect.selfEffect) await gmDo({ action: "selfEffect", actor: reactor.uuid, name: effect.selfEffect, why: name });
     if (effect.stayUp && ev.kind === "dying" && ev.actor === reactor) {
         await gmDo({ action: "stayUp", actor: reactor.uuid, why: name });
     }
@@ -656,6 +712,23 @@ export async function handleApply(data) {
                 await token.actor.applyDamage({ damage: -data.amount, token, skipIWR: true, rollOptions: new Set(), shieldBlockRequest: false, final: true });
                 await ChatMessage.create({ content: `<p>${t("React.Refund", { name: esc(data.why), amount: data.amount, target: esc(token.name) })}</p>`, speaker: ChatMessage.getSpeaker({ token }) });
             }
+            return true;
+        }
+        case "tempHP": {
+            const actor = fromUuidSafe(data.actor);
+            if (!actor) return false;
+            const now = actor.system?.attributes?.hp?.temp ?? 0;
+            if (data.value > now) await actor.update({ "system.attributes.hp.temp": data.value });
+            await ChatMessage.create({ content: `<p>${t("React.TempHP", { name: esc(data.why), actor: esc(actor.name), amount: data.value })}</p>`, speaker: ChatMessage.getSpeaker({ actor }) });
+            return true;
+        }
+        case "selfEffect": {
+            const actor = fromUuidSafe(data.actor);
+            const doc = await fromUuid(`Compendium.pf2e.spell-effects.Item.Spell Effect: ${data.name}`).catch(() => null);
+            if (!actor || !doc) return false;
+            const source = doc.toObject();
+            foundry.utils.setProperty(source, "_stats.compendiumSource", doc.uuid);
+            await actor.createEmbeddedDocuments("Item", [source]);
             return true;
         }
         case "stayUp": {
@@ -834,3 +907,6 @@ export function registerReactionHooks() {
 export const _test = { storedSaveEvents, handleApply, matches, eventsFromMessage, reactionsOf, feetBetween, reachOf, adjustCheck, promptReaction, handleEvent, onDamageEvent, prompted };
 
 Hooks.once("init", () => registerReactionHooks());
+
+/** For the class reactions (class-reactions.js): change a check's result, make a Strike */
+globalThis.NurochReactionTools = { adjustCheck, strikeAt, feetBetween, reachOf, responderFor, degreeFor };

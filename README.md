@@ -61,6 +61,110 @@ All of them use the same reaction pool as everything else here. Settings: **That
 reactions**, **Necromancer reactions**. Their old settings in Spell Automation and Class Automation are gone, so these
 start on.
 
+## Bard reactions (new in 1.9.0)
+
+With Class Automation's bard (its Bard switch on), setting **Bard reactions** (on):
+
+- **After a save is rolled** on a card's Saves list:
+  - **Counter Performance** (an ally within 60 feet, or you, saves against an auditory or visual effect): you roll
+    Performance; every save on that card within 60 feet that's worse takes your result, including saves rolled
+    afterwards. A Focus Point and your reaction are spent.
+  - **Double Take** (you fail, not critically, against a visual effect; once a day): an effect marks it suppressed
+    until the start of your next turn, and a note tells the GM to hold its effects until then.
+  - **Emotional Push** (an enemy fails its save against an emotion spell): it's off-guard to your next attack before
+    the end of your next turn.
+  - **Just a Flesh Wound** (you critically fail a basic save against an enemy's effect; once a day): you Lie with
+    Performance against its Perception DC. Critical success: the save becomes a failure; success: you take half the
+    damage; critical failure: you're also off-guard to that enemy until the end of its next turn.
+- **Before the saves:**
+  - **Inspiring Resilience** (you and another creature are targeted by an emotion, fear or mental effect): allies
+    within 30 feet get its bonus to the Will save.
+  - **Educate Allies** (an ally under your composition is subject to an auditory, illusion, linguistic, sonic or
+    visual effect): everyone under the composition, and you, get Well-Versed's bonus until your next turn.
+- **Attacks:**
+  - **Pirouette** (in Masquerade of Seasons Stance, an enemy Strikes you): +2 AC against it; a miss says you can Step,
+    a hit has its damage reduced by half your level.
+  - **Just a Flesh Wound** (an enemy's Strike critically hits you): critical success makes it a hit; success halves
+    the damage.
+- **Damage:**
+  - **Reverberate** (sonic damage): Performance against the source's Will DC (its spell DC if lower); up to twice
+    your level (four times on a critical success) of the sonic damage is prevented and dealt back to the source.
+  - **Resounding Finale** (you or an ally under your composition take sonic damage): the composition ends for
+    everyone and the triggering damage is resisted by twice its rank.
+  - **All in My Head** (a Strike or a non-death spell damages you): it becomes mental damage, and nonlethal (knocked
+    out, not dying).
+- **Spells and checks:**
+  - **Accompany** (an ally within 30 feet Casts a Spell): you pick a Focus Point or a slot at least a rank higher, and
+    roll Performance against a very high DC for the ally's level; on a success the ally's slot or Focus Point comes back.
+  - **Loremaster's Etude** (you or an ally within 30 feet Recall Knowledge): the check is rolled again and the higher
+    result counts; a Focus Point is spent.
+- **Ode to Ouroboros** (a creature within 60 feet would die from its dying value): its dying stays one below death.
+- **Ringmaster's Introduction** (an ally's first turn of the encounter begins): it's quickened this turn.
+- **Reflexive Courage** is offered by the general prompter like Reactive Strike, only while Courageous Anthem is on you.
+- **Helt's Spelldance** and **Infectious Joke** (Class Automation): creatures the bard's Spelldance beat don't react to
+  the bard's Strides this turn, and a laughing creature isn't offered any reaction.
+- Left to the table: **Pack Performance** (nothing tells when a spell is disrupted or counteracted).
+
+## Protective Screen (new in 1.8.1)
+
+With Class Automation's commander, a creature under Protective Screen doesn't trigger reactions when it casts a spell
+or makes a ranged attack, as long as it's still next to the squadmate screening it. If they've moved apart, the screen
+ends. Setting: **Protective Screen: no reactions** (on).
+
+## Readied actions (new in 1.8.0)
+
+With General Automations' readied actions, a creature that uses its reaction on something else (Shield Block, Attack
+of Opportunity, any prompt here) loses the action it readied, and a note says so. Using the readied action itself
+spends the reaction normally. Setting: **Readied actions are lost with the reaction** (on).
+
+## Desperate Revival (new in 1.6.1)
+
+When a necromancer with Desperate Revival drops to 0 Hit Points (once a day, with their reaction), their player is
+asked. On yes they stay up at 1 Hit Point (no dying, no wounded), every creature within 60 feet rolls a Fortitude save
+against their spell DC on the feat's card (players roll their own), and once the saves are in the void damage is dealt
+(half, full or double each creature's level) and the necromancer regains what it dealt, up to half their maximum.
+
+## Fighter reactions (new in 1.6.0)
+
+Needs PF2e Nuroch's Class Automation. Each is offered when its trigger happens and the requirements are met; the
+prompt goes to the fighter's player (the GM for NPCs or players who aren't logged in), and their screen makes any roll.
+
+- **When an attack is rolled against you:** Cut From the Air (+4 against a ranged Strike, if you aren't off-guard),
+  Think Twice (+4 against a frightened attacker). These are only offered when the bonus would change the result, and
+  the card shows the new result. Reactive Shield is asked by the Shield Block prompt (see below).
+- **Guardian's Deflection:** an ally in your reach is hit and +2 to their AC would change it; you're holding a single
+  one-handed weapon and nothing else.
+- **After a critical miss against you from within reach:** Dueling Riposte (with Dueling Parry up) and Twin Riposte
+  (with Twin Parry up) offer a Strike or Disarm; Knight's Retaliation (an undead attacker) offers Disarm, Shove or Trip.
+- **Mirror Shield:** a spell attack against you critically fails while your shield is raised: you make the ranged
+  attack back, and the card says what a hit does.
+- **Shield Wall:** an adjacent ally Raises a Shield while yours is raised: you both get standard cover.
+- **Reflecting Riposte:** a critical success on a save against a spell, with your shield raised or a parry up: the
+  card says how to counteract it.
+- **Rock the Boat:** knocked prone by a creature in your reach: Athletics against its Reflex DC, and on a success it
+  falls prone too.
+- Reactive Strike and Farabellus Flip were already handled by the general prompter.
+- **Extra reactions:** Tactical Reflexes (for Reactive Strike), Improved Dueling Riposte and Improved Twin Riposte give
+  an extra reaction usable only for that reaction, spent after the main one; each shows its own "Used" effect.
+
+Left to the table, because nothing in the game says when they happen: Desperate Finisher, Blade Brake.
+
+**Also new for every reaction:** resistance to "the triggering \<type\> damage" and temporary Hit Points afterwards are
+carried out (the necromancer's Void Siphon), and a reaction that gives you "the same effects as" a spell puts that
+spell's effect on you (the kineticist's Body of Air). Setting: **Fighter reactions** (on).
+
+## Commander reactions
+
+Needs PF2e Nuroch's Class Automation. When an attack is rolled:
+
+- **Defensive Swap:** the commander or an adjacent ally is the target. The commander is asked (with a choice of ally
+  when they're the target). The two swap places, and the attack is checked again against the new target's AC.
+- **Standard-Bearer's Sacrifice:** a ranged attack targets an ally while the banner is up. The attacker rolls a Will
+  save against the commander's class DC. On a failure the commander becomes the target (+2 AC on a critical failure).
+
+In both cases the card notes the new result, and the attack's damage rows move to the new target. Damage isn't applied
+automatically while the commander decides. Setting: **Commander reactions** (on).
+
 ## Shield Block
 
 ## What it does
@@ -127,7 +231,7 @@ Other API: `markReactionUsed(actor, pool)`, `resetReactions(actor)`, `isReaction
 ## Notes
 
 - A GM needs to be logged in. The GM's client watches the chat and sends the prompts.
-- The module only knows about reactions spent through its own prompts or through the macro above.
+- Reactions are counted when spent through this module's prompts, the macro above, or posted from the character's sheet in combat (setting **Count reactions used from the sheet**, on). One used some other way (typed into chat) isn't counted.
 - Amped Shield (psychic) breaking layers isn't automated. You get a reminder in chat instead.
 - With Shield Warden, the warden's shield damage is worked out from what the ally actually took after resistances. An ally with its own Hardness is a rare edge case and isn't accounted for.
 - If **PF2e Automations** (or any other module) also asks about Shield Block in your setup, turn one of them off so players don't get asked twice.

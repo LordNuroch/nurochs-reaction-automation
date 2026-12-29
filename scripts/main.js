@@ -36,6 +36,9 @@ const FEATURES = {
     shieldSalvation: { slugs: ["shield-salvation"], ids: [] },
     security: { slugs: ["security"], ids: ["YAr465ZVQ4blqDzT"] },
     greaterSecurity: { slugs: ["greater-security"], ids: ["3aolZmAj0ue8vc6q"] },
+    tacticalReflexes: { slugs: ["tactical-reflexes"], ids: [] },
+    improvedDuelingRiposte: { slugs: ["improved-dueling-riposte"], ids: [] },
+    improvedTwinRiposte: { slugs: ["improved-twin-riposte-fighter", "improved-twin-riposte"], ids: [] },
 };
 
 /** Shields of the Spirit (champion devotion spell) and the Security companion shield */
@@ -60,10 +63,17 @@ const POOLS = {
     general: { feature: null },
     "quick-shield-block": { feature: "quickShieldBlock" },
     "reaction-time": { feature: "reactionTime" },
+    // Fighter: extra reactions for one reaction each
+    "tactical-reflexes": { feature: "tacticalReflexes" },
+    "improved-dueling-riposte": { feature: "improvedDuelingRiposte" },
+    "improved-twin-riposte": { feature: "improvedTwinRiposte" },
 };
 const POOL_ORDER = {
     "shield-block": ["quick-shield-block", "reaction-time", "general"],
     "reactive-shield": ["reaction-time", "general"],
+    "reactive-strike": ["tactical-reflexes", "general"],
+    "dueling-riposte": ["improved-dueling-riposte", "general"],
+    "twin-riposte": ["improved-twin-riposte", "general"],
 };
 
 const PHYSICAL = new Set(["bludgeoning", "piercing", "slashing"]);
@@ -202,7 +212,7 @@ function combatFor(actor) {
 
 function reactionState(actor) {
     const combat = combatFor(actor);
-    const empty = { combatId: combat?.id ?? null, used: { general: false, "quick-shield-block": false, "reaction-time": false } };
+    const empty = { combatId: combat?.id ?? null, used: Object.fromEntries(Object.keys(POOLS).map((p) => [p, false])) };
     if (!combat) return empty;
     const stored = actor.getFlag(MOD, "reactions");
     if (!stored || stored.combatId !== combat.id) return empty;
@@ -211,6 +221,8 @@ function reactionState(actor) {
 
 /** Returns the pool a reaction would come from, or null if none is left */
 function availablePool(actor, kind) {
+    // Something says this creature can't use reactions (a bard's Infectious Joke)
+    if ((actor?.itemTypes?.effect ?? []).some((e) => e.flags?.["pf2e-nuroch-class-automation"]?.noReactions)) return null;
     if (!setting("trackReactions") || !combatFor(actor)) return "general";
     const { used } = reactionState(actor);
     for (const pool of POOL_ORDER[kind] ?? ["general"]) {
@@ -225,7 +237,20 @@ async function markReactionUsed(actor, pool, what) {
     if (!setting("trackReactions") || !combatFor(actor) || !actor.isOwner) return;
     const state = reactionState(actor);
     state.used[pool] = true;
+    state.at = Date.now();
     await actor.setFlag(MOD, "reactions", state);
+    // A readied action (General Automations) is lost when the reaction goes on something else
+    if (pool === "general" && setting("readiedLost") !== false) {
+        const readied = (actor.itemTypes?.effect ?? []).find((e) => e.flags?.["nurochs-general-automations"]?.readied);
+        if (readied && !readied.flags["nurochs-general-automations"].readied.using) {
+            await readied.delete().catch(() => {});
+            await ChatMessage.create({
+                speaker: ChatMessage.getSpeaker({ actor }),
+                content: `<p>${t("Tracking.ReadiedLost", { name: esc(actor.name), what: esc(what ?? "") })}</p>`,
+                flags: { [MOD]: { note: true } },
+            }).catch(() => {});
+        }
+    }
     if (setting("reactionEffect")) {
         const existing = actor.itemTypes?.effect?.find((e) => e.flags?.[MOD]?.pool === pool);
         if (existing) return;
@@ -233,7 +258,7 @@ async function markReactionUsed(actor, pool, what) {
             {
                 type: "effect",
                 name: t(`Effect.${pool}`),
-                img: pool === "general" ? "systems/pf2e/icons/actions/Reaction.webp" : "systems/pf2e/icons/actions/raise-a-shield.webp",
+                img: ["quick-shield-block", "reaction-time"].includes(pool) ? "systems/pf2e/icons/actions/raise-a-shield.webp" : "systems/pf2e/icons/actions/Reaction.webp",
                 system: {
                     slug: `${MOD}-${pool}`,
                     description: { value: t("Effect.Description", { what: esc(what) }) },
@@ -253,7 +278,7 @@ async function resetReactions(actor) {
     if (actor.getFlag(MOD, "reactions")) {
         await actor.setFlag(MOD, "reactions", {
             combatId: null,
-            used: { general: false, "quick-shield-block": false, "reaction-time": false },
+            used: Object.fromEntries(Object.keys(POOLS).map((p) => [p, false])),
         });
     }
     const ids = effects.map((e) => e.id).filter((id) => actor.items.has(id));
@@ -1507,6 +1532,9 @@ function registerSettings() {
     });
     reg("shieldWarden", { type: Boolean, default: true });
     reg("trackReactions", { type: Boolean, default: true });
+    reg("countSheetReactions", { type: Boolean, default: true });
+    reg("readiedLost", { type: Boolean, default: true });
+    reg("protectiveScreen", { type: Boolean, default: true });
     reg("reactionEffect", { type: Boolean, default: true });
     reg("gmFallback", { type: Boolean, default: true });
     reg("npcPrompts", { type: Boolean, default: true });
@@ -1551,6 +1579,8 @@ const api = {
     markReactionUsed: (actor, pool = "general", what = "a reaction") => markReactionUsed(actor, pool, what),
     resetReactions: (actor) => resetReactions(actor),
     isReactionAvailable: (actor, kind = "shield-block") => !!availablePool(actor, kind),
+    /** The pool a reaction (by slug) would come from now, or null if none is left: "general" for most */
+    reactionPool: (actor, slug) => availablePool(actor, POOL_ORDER[slug] ? slug : "general"),
     /** Toggle the general reaction for the selected tokens (handy as a macro) */
     async toggleReaction() {
         for (const actor of selectedActors()) {
@@ -1585,6 +1615,7 @@ Hooks.once("setup", () => {
 Hooks.on("createChatMessage", (message, _options, userId) => {
     if (game.system.id !== "pf2e") return;
     onCreateChatMessage(message);
+    onReactionCard(message).catch((err) => warn(err));
     onCastShieldsOfTheSpirit(message).catch((err) => warn(err));
     promptSpiritActions(message, userId).catch((err) => warn(err));
     onAttackAgainstSpiritShield(message).catch((err) => warn(err));
@@ -1603,6 +1634,28 @@ for (const hook of ["createItem", "deleteItem", "updateItem"]) {
     Hooks.on(hook, (item) => {
         if (game.system.id === "pf2e") onChampionItemChange(item);
     });
+}
+
+/**
+ * A reaction used from the sheet (its card is posted) counts too. The GM marks it, unless one of this module's prompts
+ * marked a reaction for that creature a moment ago (its own card follows that).
+ */
+async function onReactionCard(message) {
+    if (!game.users.activeGM?.isSelf || !setting("trackReactions") || setting("countSheetReactions") === false) return;
+    if (message.flags?.pf2e?.context?.type || message.flags?.[MOD]) return;
+    const item = message.item;
+    const actor = message.actor ?? item?.actor;
+    if (!item || !actor || item.system?.actionType?.value !== "reaction" || !combatFor(actor)) return;
+    const stored = actor.getFlag(MOD, "reactions");
+    if (stored?.at && Date.now() - stored.at < 6000) return;
+    const slug = item.slug ?? item.system?.slug ?? "";
+    const kind = POOL_ORDER[slug] ? slug : "general";
+    const pool = availablePool(actor, kind);
+    if (!pool) {
+        await ChatMessage.create({ content: `<p>${esc(t("Tracking.AlreadyUsed", { name: actor.name, what: item.name }))}</p>`, whisper: game.users.filter((u) => u.isGM).map((u) => u.id), flags: { [MOD]: { note: true } } }).catch(() => {});
+        return;
+    }
+    await markReactionUsed(actor, pool, item.name);
 }
 
 // Reactions come back at the start of the creature's turn
