@@ -11,6 +11,8 @@
  *   Mirror Shield, Guardian's Deflection (attacks); Shield Wall; Reflecting Riposte (saves); Rock the Boat (prone).
  */
 (() => {
+    /** Ask a creature's player about a reaction, unless the GM switched reactions off for that character */
+    const askReactor = (actor, ...args) => (globalThis.NurochAutomation?.on?.(actor, "reaction") === false ? Promise.resolve(null) : classApi().kit.askOwner(actor, ...args));
     const MOD = "pf2e-shield-block-prompt";
     const CLASS = "pf2e-nuroch-class-automation";
     const SPELL_MOD = "pf2e-spell-auto-apply";
@@ -103,7 +105,7 @@
         }
         if (!options.length) return;
 
-        const answer = await K.askOwner(actor, {
+        const answer = await askReactor(actor, {
             kind: "choose",
             title: t("ClassReactions.Title"),
             content: t("ClassReactions.Content", { name: esc(actor.name), damage: lost }),
@@ -121,7 +123,7 @@
         if (pick.consume && refund > 0) await K.asGM({ action: "effect", actor: actor.uuid, uuid: CONSUME_POWER_EFFECT });
         if (pick.card) {
             const targetToken = K.tokenOf(pick.target);
-            await K.askOwner(actor, { kind: "useCard", item: pick.feat.uuid, targets: targetToken ? [targetToken.uuid] : [] });
+            await askReactor(actor, { kind: "useCard", item: pick.feat.uuid, targets: targetToken ? [targetToken.uuid] : [] });
         }
     }
 
@@ -178,7 +180,7 @@
             const casterToken = tokenOfActor(caster);
             if (!casterToken || K.feetApart(casterToken, token) > 30) continue;
             if (!inevitableReturnLeft(caster)) continue;
-            const yes = await K.askOwner(caster, {
+            const yes = await askReactor(caster, {
                 kind: "confirm",
                 title: t("ClassReactions.InevitableReturn"),
                 content: t("ClassReactions.InevitableAsk", { target: esc(token.name) }),
@@ -245,7 +247,7 @@
             if (boneBurstAsked.get(caster.id) === key) continue;
             if (!reactionAvailable(caster)) continue;
             done.add(caster.id);
-            const yes = await K.askOwner(caster, { kind: "confirm", title: t("ClassReactions.BoneBurst"), content: t("ClassReactions.BoneBurstAsk", { target: esc(creatureDoc.name) }) }, 30_000);
+            const yes = await askReactor(caster, { kind: "confirm", title: t("ClassReactions.BoneBurst"), content: t("ClassReactions.BoneBurstAsk", { target: esc(creatureDoc.name) }) }, 30_000);
             if (!yes) continue;
             boneBurstAsked.set(caster.id, key);
             await spendReaction(caster, t("ClassReactions.BoneBurst"));
@@ -293,7 +295,7 @@
             const caster = tok.actor;
             if (!caster || caster.type !== "character" || !K.hasFeat(caster, "blood-pool") || K.feetApart(tok, token) > 30) continue;
             if (!reactionAvailable(caster)) continue;
-            const yes = await K.askOwner(caster, { kind: "confirm", title: t("ClassReactions.BloodPool"), content: t("ClassReactions.PoolCreate", { target: esc(token.name) }) }, 30_000);
+            const yes = await askReactor(caster, { kind: "confirm", title: t("ClassReactions.BloodPool"), content: t("ClassReactions.PoolCreate", { target: esc(token.name) }) }, 30_000);
             if (!yes) continue;
             await spendReaction(caster, t("ClassReactions.BloodPool"));
             const [spot] = K.freeSquaresAround(scene, centerOf(token), (gridSizeOf(scene) * (token.width ?? 1)) / 2, 1);
@@ -344,7 +346,7 @@
             if (!ally || !K.isEnemyOf(caster, attacker.actor)) continue;
             const last = caster.getFlag?.(CLASS, "finalSpiteAt") ?? -Infinity;
             if ((game.time?.worldTime ?? 0) - last < 600) continue;
-            const yes = await K.askOwner(caster, { kind: "confirm", title: t("ClassReactions.FinalSpite"), content: t("ClassReactions.FinalSpiteAsk", { target: esc(attacker.name), ally: esc(token.name) }) }, 30_000);
+            const yes = await askReactor(caster, { kind: "confirm", title: t("ClassReactions.FinalSpite"), content: t("ClassReactions.FinalSpiteAsk", { target: esc(attacker.name), ally: esc(token.name) }) }, 30_000);
             if (!yes) continue;
             await caster.setFlag(CLASS, "finalSpiteAt", game.time?.worldTime ?? 0);
             let degree = await K.rollSave(attacker, "fortitude", K.casterSpellStats(caster).dc, ["damaging-effect"]);
@@ -463,7 +465,7 @@
             for (const p of partners) options.push({ label: target.actor === commander ? t("ClassReactions.SwapWith", { name: p.name }) : t("ClassReactions.SwapIn"), value: `swap:${p.uuid}` });
             if (sacrifice) options.push({ label: t("ClassReactions.Sacrifice"), value: "sacrifice" });
             const name = target.playersCanSeeName === false ? t("ClassReactions.Unknown") : target.name;
-            const pick = await K.askOwner(commander, { kind: "choose", title: t("ClassReactions.CommanderTitle"), content: t("ClassReactions.CommanderAsk", { attacker: esc(attacker.name), target: esc(name) }), options }, 45_000).catch(() => null);
+            const pick = await askReactor(commander, { kind: "choose", title: t("ClassReactions.CommanderTitle"), content: t("ClassReactions.CommanderAsk", { attacker: esc(attacker.name), target: esc(name) }), options }, 45_000).catch(() => null);
             if (!pick) {
                 release(attacker);
                 continue;
@@ -514,7 +516,7 @@
         if (revivalAsked.has(key)) return;
         revivalAsked.add(key);
         const K = classApi().kit;
-        const yes = await K.askOwner(me, { kind: "confirm", title: t("ClassReactions.DesperateRevival"), content: t("ClassReactions.RevivalAsk") }, 45_000);
+        const yes = await askReactor(me, { kind: "confirm", title: t("ClassReactions.DesperateRevival"), content: t("ClassReactions.RevivalAsk") }, 45_000);
         if (!yes) return;
         await spendReaction(me, t("ClassReactions.DesperateRevival"));
         if (feat.system?.frequency) await feat.update({ "system.frequency.value": Math.max(0, (feat.system.frequency.value ?? 1) - 1) }).catch(() => {});

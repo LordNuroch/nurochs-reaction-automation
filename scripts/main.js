@@ -323,6 +323,8 @@ async function storeDecision(blocker, record) {
 
 /** Who answers for this actor: an online player owner, else (optionally) the GM */
 function responderFor(actor) {
+    // The GM's per-character panel (General Automations) switched reactions off for this character
+    if (globalThis.NurochAutomation?.on?.(actor, "reaction") === false) return null;
     const players = game.users.filter((u) => u.active && !u.isGM && actor.testUserPermission(u, "OWNER"));
     if (players.length) return players.find((u) => u.character?.uuid === actor.uuid) ?? players[0];
     const gm = game.users.activeGM;

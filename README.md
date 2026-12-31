@@ -61,6 +61,11 @@ All of them use the same reaction pool as everything else here. Settings: **That
 reactions**, **Necromancer reactions**. Their old settings in Spell Automation and Class Automation are gone, so these
 start on.
 
+## Automation per character (new in 1.9.1)
+
+With General Automations' **Automation per character** panel, the GM can switch reactions off for one character: they
+aren't asked about Shield Block, Reactive Strike or any class reaction.
+
 ## Bard reactions (new in 1.9.0)
 
 With Class Automation's bard (its Bard switch on), setting **Bard reactions** (on):
