@@ -106,6 +106,13 @@ export function parseTrigger(raw) {
         return out;
     }
 
+    // Reflexive Courage: "uses an auditory effect, manipulate action, or move action; makes a ranged attack; or leaves a square"
+    if (/uses an auditory effect, manipulate action, or move action/.test(text)) {
+        out.push({ kind: "manipulate-move", who: "enemy", range: "reach" });
+        out.push({ kind: "attack", who: "enemy", whom: "any", range: "reach", ranged: true });
+        out.push({ kind: "move", who: "enemy", range: "reach", leaves: true });
+        return out;
+    }
     // Reactive Strike's family: manipulate or move actions, ranged attacks, leaving a square
     if (/uses a manipulate action or a move action|uses a move action or a manipulate action/.test(text)) {
         out.push({ kind: "manipulate-move", who: "enemy", range: "reach" });
@@ -258,10 +265,17 @@ export function parseEffect(raw) {
     if (m) effect.checkBonus = Number(m[1]);
     m = text.match(/reroll the (?:triggering )?(?:attack roll|check|saving throw|save|roll)/);
     if (m) effect.reroll = /higher|better/.test(text) ? "higher" : /lower|worse/.test(text) ? "lower" : "new";
-    m = text.match(/(?:gain|have) resistance (\d+|equal to (?:your level|half your level|your constitution modifier|twice your level|double your level)) (?:to|against) (?:all damage|(?:the )?triggering damage|damage from the triggering \w+|(\w+(?: or \w+)*) damage)/);
+    m = text.match(/(?:gain|have) resistance (\d+|equal to (?:your level|half your level|your constitution modifier|twice your level|double your level)) (?:to|against) (?:all damage|(?:the )?triggering (?:(\w+(?: or \w+)*) )?damage|damage from the triggering \w+|(\w+(?: or \w+)*) damage)/);
     if (m) {
-        effect.resistance = { value: m[1], types: m[2] ? m[2].split(/ or |, /).map((s) => s.trim()) : null };
+        const types = m[2] ?? m[3];
+        effect.resistance = { value: m[1], types: types ? types.split(/ or |, /).map((s) => s.trim()) : null };
     }
+    // Temporary Hit Points after the damage (Void Siphon)
+    m = text.match(/(?:gain|get) (\d+|a number of) temporary hit points(?: equal to (your level|half your level|twice your level))?|temporary hit points equal to (your level|half your level|twice your level)/);
+    if (m) effect.tempHP = m[1] && /^\d+$/.test(m[1]) ? m[1] : m[2] ?? m[3] ?? null;
+    // "The same effects on you as Vapor Form": that spell's effect on yourself (Body of Air)
+    m = text.match(/(?:has )?the same effects? on you as (?:the )?([a-z][a-z' -]+?)(?: spell)?\./);
+    if (m) effect.selfEffect = m[1].replace(/\b\w/g, (c) => c.toUpperCase());
     if (/(?:remain|stay|are) at 1 hit point|avoid being knocked out|you don't die and your dying/.test(text)) effect.stayUp = true;
     if (/make an? (?:melee |ranged )?strike (?:against|targeting) (?:the triggering (?:creature|foe|enemy|attacker|opponent)|that (?:creature|foe|enemy)|it\b)|strike the triggering (?:creature|foe|enemy|attacker|opponent)/.test(text)) {
         effect.strike = /ranged strike/.test(text) && !/melee strike/.test(text) ? "any" : "melee";

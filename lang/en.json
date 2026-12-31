@@ -75,6 +75,30 @@
             "necromancerReactions": {
                 "name": "Necromancer reactions",
                 "hint": "Needs PF2e Nuroch's Class Automation. Offers Inevitable Return (and Endless Return's extra one), Bone Burst, Blood Pool, Final Spite and Poison Drinker when they're triggered, and carries out Body Shield and Inevitable Return when used from the sheet."
+            },
+            "commanderReactions": {
+                "name": "Commander reactions",
+                "hint": "Defensive Swap and Standard-Bearer's Sacrifice are offered when an attack is rolled; the attack and its damage move to the new target. Needs Class Automation. On by default."
+            },
+            "fighterReactions": {
+                "name": "Fighter reactions",
+                "hint": "Cut From the Air, Think Twice, Guardian's Deflection (when they'd change the attack's result), Dueling Riposte, Twin Riposte, Knight's Retaliation, Mirror Shield, Shield Wall, Reflecting Riposte and Rock the Boat are offered when their trigger happens. Needs Class Automation. On by default."
+            },
+            "countSheetReactions": {
+                "name": "Count reactions used from the sheet",
+                "hint": "A reaction posted from a character's sheet in combat uses up their reaction too, so they aren't offered a second one that round. The GM gets a whisper if it was their second. On by default."
+            },
+            "readiedLost": {
+                "name": "Readied actions are lost with the reaction",
+                "hint": "When a creature with a readied action (General Automations) uses its reaction on something else, the readied action ends. On by default."
+            },
+            "protectiveScreen": {
+                "name": "Protective Screen: no reactions",
+                "hint": "With Class Automation's commander, a creature under Protective Screen doesn't trigger reactions when it casts a spell or makes a ranged attack, while it stays next to the squadmate screening it. On by default."
+            },
+            "bardReactions": {
+                "name": "Bard reactions",
+                "hint": "With Class Automation's bard: Counter Performance, Double Take, Emotional Push, Inspiring Resilience, Educate Allies, Pirouette, Accompany, Loremaster's Etude, Just a Flesh Wound, Reverberate, Resounding Finale, All in My Head, Ode to Ouroboros and Ringmaster's Introduction. Reflexive Courage is offered with the other reactions. On by default."
             }
         },
         "Dialog": {
@@ -108,13 +132,19 @@
         "Pool": {
             "general": "your reaction",
             "quick-shield-block": "Quick Shield Block reaction",
-            "reaction-time": "Reaction Time reaction"
+            "reaction-time": "Reaction Time reaction",
+            "tactical-reflexes": "Tactical Reflexes reaction",
+            "improved-dueling-riposte": "Improved Dueling Riposte reaction",
+            "improved-twin-riposte": "Improved Twin Riposte reaction"
         },
         "Effect": {
             "general": "Reaction Used",
             "quick-shield-block": "Quick Shield Block Used",
             "reaction-time": "Reaction Time Used",
-            "Description": "<p>Spent on {what}. It comes back at the start of this creature's turn. Delete this effect to give the reaction back.</p>"
+            "Description": "<p>Spent on {what}. It comes back at the start of this creature's turn. Delete this effect to give the reaction back.</p>",
+            "tactical-reflexes": "Tactical Reflexes Used",
+            "improved-dueling-riposte": "Improved Dueling Riposte Used",
+            "improved-twin-riposte": "Improved Twin Riposte Used"
         },
         "Chat": {
             "Block": "<strong>{actor}</strong> Shield Blocks with <strong>{shield}</strong> (Hardness {hardness}).",
@@ -170,7 +200,8 @@
                 "initiative": "{actor} rolled initiative.",
                 "turnStart": "{actor}'s turn started.",
                 "turnEnd": "{actor}'s turn is ending."
-            }
+            },
+            "TempHP": "{name}: {actor} gains {amount} temporary Hit Points."
         },
         "Spirit": {
             "Title": "Shields of the Spirit: {name}",
@@ -214,7 +245,118 @@
             "FinalSpiteFlavor": "Final Spite (Fortitude {result})",
             "PoisonDrinker": "Poison Drinker",
             "PoisonAsk": "You critically succeeded against a poison. Use your reaction (Poison Drinker) to regain {amount} Hit Points?",
-            "PoisonHealed": "Poison Drinker: <strong>{caster}</strong> regains {healed} HP."
+            "PoisonHealed": "Poison Drinker: <strong>{caster}</strong> regains {healed} HP.",
+            "CommanderTitle": "Commander's reaction",
+            "CommanderAsk": "{attacker} attacks {target}.",
+            "SwapWith": "Defensive Swap with {name}",
+            "SwapIn": "Defensive Swap: take their place",
+            "Sacrifice": "Standard-Bearer's Sacrifice",
+            "DefensiveSwap": "Defensive Swap",
+            "SacrificeResisted": "{name} completes its attack.",
+            "NewTarget": "The attack now targets {name}: {total} against AC {ac}, {result}.",
+            "Unknown": "Unknown creature",
+            "NotNow": "Not now",
+            "Use": "Use it",
+            "ReactiveShield": "Reactive Shield",
+            "CutFromTheAir": "Cut From the Air",
+            "ThinkTwice": "Think Twice",
+            "DuelingRiposte": "Dueling Riposte",
+            "TwinRiposte": "Twin Riposte",
+            "KnightsRetaliation": "Knight's Retaliation",
+            "MirrorShield": "Mirror Shield",
+            "GuardiansDeflection": "Guardian's Deflection",
+            "ShieldWall": "Shield Wall",
+            "ReflectingRiposte": "Reflecting Riposte",
+            "RockTheBoat": "Rock the Boat",
+            "AcQuestion": "{attacker}'s attack: a +{bonus} bonus to your AC would change the result.",
+            "CounterQuestion": "{attacker} critically failed against you.",
+            "DeflectQuestion": "{attacker} hit {ally}: a +2 bonus to their AC would change the result.",
+            "ShieldWallQuestion": "{ally} raises a shield next to yours: you both get standard cover.",
+            "ReflectingQuestion": "You critically succeeded against the spell: try to counteract and reflect it.",
+            "ReflectingNote": "Counteract the spell using your attack modifier with your shield or parrying weapon. If it's counteracted, it's reflected on the caster.",
+            "MirrorShieldNote": "On a hit, {name} takes the effects of a successful spell attack with its own spell.",
+            "RockQuestion": "{name} knocked you down: Athletics against its Reflex DC {dc} to take it with you.",
+            "RockDone": "{name} falls prone with you.",
+            "Do": {
+                "strike-melee": "Strike",
+                "strike-ranged": "Ranged attack",
+                "disarm": "Disarm",
+                "shove": "Shove",
+                "trip": "Trip",
+                "raise-shield": "Raise a Shield",
+                "athletics": "Roll Athletics"
+            },
+            "DesperateRevival": "Desperate Revival",
+            "RevivalAsk": "You're about to drop to 0 Hit Points. Stay up at 1 Hit Point and drain everything within 60 feet?",
+            "RevivalUp": "{name} stays up at 1 Hit Point.",
+            "RevivalUnhurt": "{name} is unaffected.",
+            "RevivalHit": "{name} takes {n} void damage.",
+            "RevivalHealed": "{name} regains {n} Hit Points."
+        },
+        "Tracking": {
+            "AlreadyUsed": "{name} used {what}, but had already used their reaction this round.",
+            "ReadiedLost": "{name} used their reaction ({what}), so their readied action is lost."
+        },
+        "Bard": {
+            "Unknown": "Unknown creature",
+            "Use": "Use it",
+            "NotNow": "Not now",
+            "NoOne": "no one",
+            "Nonlethal": "nonlethal",
+            "Kind": {
+                "auditory": "auditory",
+                "visual": "visual"
+            },
+            "CounterAsk": "{name} saved against an {kind} effect ({outcome}). Use Counter Performance? (1 Focus Point)",
+            "CounterHint": "You and allies within 60 feet use the better of your Performance check and their save.",
+            "CounterRoll": "Roll Performance",
+            "CounterNote": "{name}'s Performance ({total}) stands in for worse saves within 60 feet on this card.",
+            "DoubleTakeAsk": "You failed your save against {name}, a visual effect. Use Double Take (once per day)?",
+            "DoubleTakeEffect": "Double Take: {name}",
+            "DoubleTakeText": "The triggering effect is suppressed until the start of your next turn. If you're still susceptible then, you're affected as if you'd critically failed.",
+            "DoubleTakeNote": "{name} looks away from {effect}: suppressed until the start of their next turn (GM: hold its effects; then apply the critical failure if they're still susceptible).",
+            "PushAsk": "{name} failed its save against an emotion spell. Use Emotional Push?",
+            "PushEffect": "Emotional Push ({name})",
+            "PushText": "The creature is off-guard against your next attack before the end of your next turn.",
+            "PushNote": "{name} is off-guard against {bard}'s next attack.",
+            "ResilienceAsk": "You and others are targeted by {name}. Use Inspiring Resilience before the saves?",
+            "ResilienceNote": "+1 circumstance bonus to the Will save against it (+2 against undead): {names}.",
+            "EducateAsk": "An ally benefiting from your composition is subject to {name}. Use Educate Allies?",
+            "EducateNote": "Well-Versed's bonus until the start of your next turn: {names} (and +2 for you).",
+            "PirouetteAsk": "{name} Strikes at you. Use Pirouette (+2 AC)?",
+            "PirouetteHit": "Still a hit: the damage is reduced by {n} once it's rolled.",
+            "PirouetteMiss": "A miss: {name} can Step.",
+            "FleshAsk": "A critical blow from {name}. Use Just a Flesh Wound (once per day)? You Lie with Performance against its Perception DC.",
+            "FleshRoll": "Roll Performance",
+            "FleshSaveFail": "The save is a failure instead of a critical failure.",
+            "FleshStrikeHit": "The Strike is a success instead of a critical success.",
+            "FleshHalf": "You take damage as if it were one step better; everything else applies as rolled.",
+            "FleshNothing": "It applies as it normally would.",
+            "FleshOffGuard": "Off-guard to {name}",
+            "FleshOffGuardNote": "Pathetic protestations: off-guard to {name} until the end of its next turn.",
+            "FleshEnemyEffect": "Just a Flesh Wound: the bard is off-guard to you",
+            "Reduced": "{name} takes {n} less damage.",
+            "FinaleAsk": "{name} would take sonic damage. End your composition with Resounding Finale? (sonic resistance {n} against it)",
+            "FinaleNote": "The composition ends. {name} resists {n} of the sonic damage.",
+            "ReverberateAsk": "{n} sonic damage. Use Reverberate to send it back?",
+            "ReverberateRoll": "Roll Performance",
+            "ReverberateNote": "{n} sonic damage turned back on {name}.",
+            "ReverberateFail": "The sound isn't turned back.",
+            "HeadAsk": "{n} damage. Use All in My Head? It becomes mental and nonlethal.",
+            "HeadNote": "{name}'s {n} damage is all in their head: mental, nonlethal.",
+            "AccompanyAsk": "{name} casts {spell}. Use Accompany? Performance against DC {dc}; pick what you spend.",
+            "AccompanyFocus": "Spend a Focus Point",
+            "AccompanySlot": "Spend a rank {rank} slot ({n} left)",
+            "AccompanyPrepared": "Spend a prepared rank {rank} spell",
+            "AccompanyPaid": "{name}'s {spell} costs them nothing.",
+            "AccompanyFailed": "The Performance check failed: {name} pays for the spell as usual.",
+            "EtudeAsk": "{name} attempts to Recall Knowledge. Use Loremaster's Etude (1 Focus Point) to roll it twice?",
+            "EtudeNote": "{name}'s Recall Knowledge is rolled again; the higher result counts.",
+            "OdeAsk": "{name} would die. Use Ode to Ouroboros (1 Focus Point)?",
+            "OdeNote": "{name} holds on at dying {n}.",
+            "RingmasterAsk": "{name}'s first turn begins. Use Ringmaster's Introduction?",
+            "RingmasterText": "Quickened this turn: the extra action can be used to Stride, Strike, Demoralize, Feint or Perform.",
+            "RingmasterNote": "{name} is quickened this turn (Stride, Strike, Demoralize, Feint or Perform)."
         }
     }
 }
