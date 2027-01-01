@@ -1,9 +1,9 @@
 /**
- * That's My Number (the reaction from the Lucky Number spell). Moved here from PF2e Nuroch's Spell Automation.
+ * That's My Number (the reaction from the Lucky Number spell). Moved here from Nuroch's Spell Automation.
  *
  * When a d20 you roll for an attack, save or skill check shows your lucky number, you're asked whether to use your
  * reaction to reroll it; the same number again is a critical failure. Then Lucky Number ends and you're immune to it
- * until your next daily preparations. It works for saves rolled onto a card (General Automations' Saves list) too.
+ * until your next daily preparations. It works for saves rolled onto a card (General Automation's Saves list) too.
  * Spell Automation casts Lucky Number and rolls the number; this file reads the effect it creates.
  */
 (() => {
@@ -167,7 +167,7 @@
         });
     });
     Hooks.once("ready", () => {
-        // saves rolled onto a card by General Automations
+        // saves rolled onto a card by General Automation
         const engine = game.modules.get(ENGINE)?.api?.engine ?? globalThis.NurochEngine;
         engine?.quietSaveFilters?.push?.(luckyQuietSave);
     });

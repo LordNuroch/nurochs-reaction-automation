@@ -70,11 +70,11 @@
             },
             "kineticistReactions": {
                 "name": "Kineticist reactions",
-                "hint": "Needs PF2e Nuroch's Class Automation. When you take damage, offer Deflecting Wave, Consume Power, Calcifying Sand or Volcanic Escape when they apply. The damage is applied first and what the reaction prevents is given back."
+                "hint": "Needs Nuroch's Class Automation. When you take damage, offer Deflecting Wave, Consume Power, Calcifying Sand or Volcanic Escape when they apply. The damage is applied first and what the reaction prevents is given back."
             },
             "necromancerReactions": {
                 "name": "Necromancer reactions",
-                "hint": "Needs PF2e Nuroch's Class Automation. Offers Inevitable Return (and Endless Return's extra one), Bone Burst, Blood Pool, Final Spite and Poison Drinker when they're triggered, and carries out Body Shield and Inevitable Return when used from the sheet."
+                "hint": "Needs Nuroch's Class Automation. Offers Inevitable Return (and Endless Return's extra one), Bone Burst, Blood Pool, Final Spite and Poison Drinker when they're triggered, and carries out Body Shield and Inevitable Return when used from the sheet."
             },
             "commanderReactions": {
                 "name": "Commander reactions",
@@ -90,7 +90,7 @@
             },
             "readiedLost": {
                 "name": "Readied actions are lost with the reaction",
-                "hint": "When a creature with a readied action (General Automations) uses its reaction on something else, the readied action ends. On by default."
+                "hint": "When a creature with a readied action (General Automation) uses its reaction on something else, the readied action ends. On by default."
             },
             "protectiveScreen": {
                 "name": "Protective Screen: no reactions",
@@ -359,7 +359,7 @@
             "RingmasterNote": "{name} is quickened this turn (Stride, Strike, Demoralize, Feint or Perform)."
         },
         "SettingsWindow": {
-            "title": "Reaction Prompter: settings",
+            "title": "Nuroch's Reaction Automation: settings",
             "menuName": "All settings",
             "open": "Open settings",
             "menuHint": "Every setting of this module, sorted into categories, with a search box, a dot beside anything changed from its default, and all on, all off and reset buttons for each category.",

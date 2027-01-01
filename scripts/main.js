@@ -1,5 +1,5 @@
 /**
- * PF2e Shield Block Prompt
+ * Nuroch's Reaction Automation
  *
  * - When a creature with a raised shield is hit, its owner is asked whether to Shield Block.
  * - The answer is stored and honoured when anyone applies the damage (system damage buttons,
@@ -239,7 +239,7 @@ async function markReactionUsed(actor, pool, what) {
     state.used[pool] = true;
     state.at = Date.now();
     await actor.setFlag(MOD, "reactions", state);
-    // A readied action (General Automations) is lost when the reaction goes on something else
+    // A readied action (General Automation) is lost when the reaction goes on something else
     if (pool === "general" && setting("readiedLost") !== false) {
         const readied = (actor.itemTypes?.effect ?? []).find((e) => e.flags?.["nurochs-general-automations"]?.readied);
         if (readied && !readied.flags["nurochs-general-automations"].readied.using) {
@@ -323,7 +323,7 @@ async function storeDecision(blocker, record) {
 
 /** Who answers for this actor: an online player owner, else (optionally) the GM */
 function responderFor(actor) {
-    // The GM's per-character panel (General Automations) switched reactions off for this character
+    // The GM's per-character panel (General Automation) switched reactions off for this character
     if (globalThis.NurochAutomation?.on?.(actor, "reaction") === false) return null;
     const players = game.users.filter((u) => u.active && !u.isGM && actor.testUserPermission(u, "OWNER"));
     if (players.length) return players.find((u) => u.character?.uuid === actor.uuid) ?? players[0];
@@ -885,7 +885,7 @@ async function planShieldBlock(params) {
     if (typeof damage === "number" ? damage <= 0 : !(damage?.total > 0)) return null;
 
     // A retroactive re-application carries the original key so the recorded answer is found again
-    // Other modules (e.g. PF2e Spell Auto-Apply) can say which message the damage came from
+    // Other modules (e.g. Nuroch's Spell Automation) can say which message the damage came from
     const hinted = params[MESSAGE_HINT] ?? params[RETRO_KEY];
     const message = hinted ? (game.messages.get(hinted) ?? null) : findMessage(token, item, damage);
     const roll = typeof damage === "number" ? message?.rolls?.[0] : damage;

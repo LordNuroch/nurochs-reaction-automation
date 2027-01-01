@@ -1,6 +1,8 @@
-# PF2e Nuroch's Reaction Prompter
+# Nuroch's Reaction Automation
 
-(Formerly *Shield Block Reaction Prompter*; the module id is unchanged, so updating keeps your settings.)
+*Renamed in 1.10.2 (was PF2e Nuroch's Reaction Prompter). The module id, `pf2e-shield-block-prompt`, is unchanged, so settings and saved data carry over.*
+
+(Formerly *Shield Block Reaction Automation*; the module id is unchanged, so updating keeps your settings.)
 
 Prompts players for every reaction their creature actually has when its trigger happens, and has special handling for Shield Block.
 
@@ -17,7 +19,7 @@ The GM's client watches for what can trigger a reaction:
 - conditions being gained (dying, grabbed, frightened and so on)
 - initiative, and the start and end of turns
 
-For each creature on the scene, it reads the **Trigger** line of every reaction that creature has (feats, class features, ancestry features, actions) and checks it against the event: who did it, to whom, ally or enemy, range or reach (reach weapons count), the result, damage types and traits. Saves kept on a card (Target Helper's save section, or the Saves list from Nuroch's General Automations or Class Automation) count too. About 80% of the system's 601 reactions are understood; the rest simply never prompt.
+For each creature on the scene, it reads the **Trigger** line of every reaction that creature has (feats, class features, ancestry features, actions) and checks it against the event: who did it, to whom, ally or enemy, range or reach (reach weapons count), the result, damage types and traits. Saves kept on a card (Target Helper's save section, or the Saves list from Nuroch's General Automation or Class Automation) count too. About 80% of the system's 601 reactions are understood; the rest simply never prompt.
 
 When something matches and the creature still has its reaction, its player gets one prompt listing every matching reaction. Using one posts the reaction's card, spends the reaction (the same pool as Shield Block), and applies the common effects automatically:
 
@@ -41,10 +43,10 @@ These moved here from Spell Automation and Class Automation, so every reaction i
   you're asked whether to reroll it with your reaction. The same number again is a critical failure. Then Lucky Number
   ends and you get "Lucky Number Immunity" (delete it at your next daily preparations). It works for saves rolled onto
   a card's Saves list too. Spell Automation still casts Lucky Number and rolls the number.
-- **Kineticist** (needs PF2e Nuroch's Class Automation): when you take damage, you're offered Deflecting Wave,
+- **Kineticist** (needs Nuroch's Class Automation): when you take damage, you're offered Deflecting Wave,
   Consume Power, Calcifying Sand or Volcanic Escape, whichever applies. The damage is applied first and what the
   reaction prevents is given back. Calcifying Sand and Volcanic Escape post their card against the attacker.
-- **Necromancer** (needs PF2e Nuroch's Class Automation):
+- **Necromancer** (needs Nuroch's Class Automation):
   - **Inevitable Return:** a Small or Medium enemy dies within 30 feet: you're asked, and a thrall of its size appears
     in its space. Endless Return gives one more each round without using your reaction. Used from the sheet, you
     place the thrall yourself.
@@ -61,9 +63,10 @@ All of them use the same reaction pool as everything else here. Settings: **That
 reactions**, **Necromancer reactions**. Their old settings in Spell Automation and Class Automation are gone, so these
 start on.
 
-## Automation per character (new in 1.9.1)
+## Automation per player
 
-With General Automations' **Automation per character** panel, the GM can switch reactions off for one character: they
+With General Automation's **Automation per player** panel (per player since General 1.15.0), the GM can switch
+reactions off for a player's creatures: they
 aren't asked about Shield Block, Reactive Strike or any class reaction.
 
 ## Bard reactions (new in 1.9.0)
@@ -118,7 +121,7 @@ ends. Setting: **Protective Screen: no reactions** (on).
 
 ## Readied actions (new in 1.8.0)
 
-With General Automations' readied actions, a creature that uses its reaction on something else (Shield Block, Attack
+With General Automation's readied actions, a creature that uses its reaction on something else (Shield Block, Attack
 of Opportunity, any prompt here) loses the action it readied, and a note says so. Using the readied action itself
 spends the reaction normally. Setting: **Readied actions are lost with the reaction** (on).
 
@@ -131,7 +134,7 @@ against their spell DC on the feat's card (players roll their own), and once the
 
 ## Fighter reactions (new in 1.6.0)
 
-Needs PF2e Nuroch's Class Automation. Each is offered when its trigger happens and the requirements are met; the
+Needs Nuroch's Class Automation. Each is offered when its trigger happens and the requirements are met; the
 prompt goes to the fighter's player (the GM for NPCs or players who aren't logged in), and their screen makes any roll.
 
 - **When an attack is rolled against you:** Cut From the Air (+4 against a ranged Strike, if you aren't off-guard),
@@ -160,7 +163,7 @@ spell's effect on you (the kineticist's Body of Air). Setting: **Fighter reactio
 
 ## Commander reactions
 
-Needs PF2e Nuroch's Class Automation. When an attack is rolled:
+Needs Nuroch's Class Automation. When an attack is rolled:
 
 - **Defensive Swap:** the commander or an adjacent ally is the target. The commander is asked (with a choice of ally
   when they're the target). The two swap places, and the attack is checked again against the new target's AC.

@@ -1,5 +1,5 @@
 /**
- * Bard reactions (with PF2e Nuroch's Class Automation, its Bard switch on).
+ * Bard reactions (with Nuroch's Class Automation, its Bard switch on).
  *
  * After a save is rolled: Counter Performance (the better of Performance and the save), Double Take, Emotional Push,
  *   Just a Flesh Wound (basic saves).
@@ -152,7 +152,7 @@
         return true;
     };
 
-    /** The GM: saves were stored on a card (General Automations' Saves list) */
+    /** The GM: saves were stored on a card (General Automation's Saves list) */
     async function onCardUpdate(message, changes) {
         if (!on() || !isActiveGM()) return;
         const changed = changes?.flags?.[ENGINE]?.saves;

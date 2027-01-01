@@ -1,5 +1,5 @@
 /**
- * Class reactions, moved here from PF2e Nuroch's Class Automation. They need that module: its API supplies the
+ * Class reactions, moved here from Nuroch's Class Automation. They need that module: its API supplies the
  * class mechanics (thralls, kinetic auras, areas, saves, healing) and the places to hook in; this file decides when
  * a reaction is offered, asks, spends the reaction and carries it out.
  *
