@@ -1601,6 +1601,18 @@ const api = {
 
 Hooks.once("init", () => {
     registerSettings();
+    globalThis.NurochSettingsWindow?.install({
+        module: MOD,
+        title: `${MOD}.SettingsWindow.title`,
+        restricted: true,
+        categories: [
+            { id: "prompts", label: `${MOD}.SettingsWindow.Cat.prompts`, keys: ["promptTimeout", "gmFallback", "npcPrompts", "showNumbers", "allReactions", "reactionsCombatOnly"] },
+            { id: "tracking", label: `${MOD}.SettingsWindow.Cat.tracking`, keys: ["trackReactions", "reactionEffect", "countSheetReactions", "readiedLost", "protectiveScreen"] },
+            { id: "shields", label: `${MOD}.SettingsWindow.Cat.shields`, keys: ["reactiveShield", "shieldWarden", "greaterSecurity", "spiritAutomation", "spiritActionPrompt", "anyDamageType"] },
+            { id: "classes", label: `${MOD}.SettingsWindow.Cat.classes`, match: /Reactions$/ },
+            { id: "luck", label: `${MOD}.SettingsWindow.Cat.luck`, keys: ["thatsMyNumber"] },
+        ],
+    });
     CONFIG.queries ??= {};
     CONFIG.queries[Q_PROMPT] = handlePromptQuery;
     CONFIG.queries[Q_GM] = handleGMQuery;

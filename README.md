@@ -200,7 +200,10 @@ automatically while the commander decides. Setting: **Commander reactions** (on)
 
 On a self-hosted Foundry, unzip into `Data/modules/` so that you get `Data/modules/pf2e-shield-block-prompt/module.json`.
 
-## Settings (Configure Settings → PF2e Nuroch's Reaction Prompter)
+## Settings
+
+**Where to find them:** Configure Settings shows only the master switch and an **Open settings** button. The button opens one window with a tab for each category, a search box across every category, a dot beside any setting changed from its default, and **All on**, **All off** and **Reset to defaults** buttons for each category. Changes apply when you press **Save changes**. Players open the same window to change their own (per-user) settings; world settings there are GM-only.
+
 
 - **Prompt for all reactions** (on): the general reaction prompts described above.
 - **Only prompt reactions in combat** (on): only watch for triggers while an encounter is running.

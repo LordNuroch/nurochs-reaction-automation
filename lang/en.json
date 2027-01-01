@@ -357,6 +357,19 @@
             "RingmasterAsk": "{name}'s first turn begins. Use Ringmaster's Introduction?",
             "RingmasterText": "Quickened this turn: the extra action can be used to Stride, Strike, Demoralize, Feint or Perform.",
             "RingmasterNote": "{name} is quickened this turn (Stride, Strike, Demoralize, Feint or Perform)."
+        },
+        "SettingsWindow": {
+            "title": "Reaction Prompter: settings",
+            "menuName": "All settings",
+            "open": "Open settings",
+            "menuHint": "Every setting of this module, sorted into categories, with a search box, a dot beside anything changed from its default, and all on, all off and reset buttons for each category.",
+            "Cat": {
+                "prompts": "Prompts",
+                "tracking": "Tracking reactions",
+                "shields": "Shields",
+                "classes": "Class reactions",
+                "luck": "Luck"
+            }
         }
     }
 }
